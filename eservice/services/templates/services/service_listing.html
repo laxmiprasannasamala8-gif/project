@@ -1,0 +1,272 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Services — E-Service</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/service_listing.css' %}" />
+</head>
+<body>
+  <!-- NAVBAR (separate header) -->
+  <header class="top-nav">
+    <div class="nav-inner container">
+      <div class="nav-left">
+        <button id="profileToggle" class="icon-btn" aria-label="Open profile">
+          <!-- modern person icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/></svg>
+        </button>
+        <span class="profile-label">Profile</span>
+      </div>
+
+      <div class="nav-center">
+        <a class="brand-text">E-Service</a>
+      </div>
+
+      <nav class="nav-right">
+        <a href="{% url 'services:index' %}" class="nav-link" style="color: white; border: 1px solid black; padding: 8px 16px; border-radius: 4px;">Home</a>
+        <a href="{% url 'services:service_listing' %}" class="nav-link btn-link" style="color: white; border: 1px solid black; padding: 8px 16px; border-radius: 4px;">Services</a>
+        <a id="notifLink" href="{% url 'cart:notifications' %}" class="icon-btn" title="Notifications" aria-label="Notifications" style="color: white; border: 1px solid black; padding: 8px 16px; border-radius: 4px;">
+          <!-- modern bell icon -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2c-1.1 0-2 .9-2 2v1c-3.3 0-6 2.7-6 6v6l-2 2v1h16v-1l-2-2v-6c0-3.3-2.7-6-6-6V4c0-1.1-.9-2-2-2zm0 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg>
+        </a>
+        <a id="cartLink" href="{% url 'cart:cart_summary' %}" class="icon-btn" title="Cart" aria-label="Cart" style="color: white; border: 1px solid black; padding: 8px 16px; border-radius: 4px;">
+          <!-- modern shopping cart icon -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PROFILE DRAWER (left side, 50vw width) -->
+  <div id="profileDrawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Profile menu">
+    <!-- Close button -->
+    <button id="drawerClose" class="drawer-close-btn" aria-label="Close drawer">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+    </button>
+
+    <!-- Centered Profile Section -->
+    <div class="drawer-profile-section">
+      <div class="drawer-avatar" id="profileAvatar">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm3.5-9c.8 0 1.5-.7 1.5-1.5S16.3 8 15.5 8 14 8.7 14 9.5s.7 1.5 1.5 1.5zm-7 0c.8 0 1.5-.7 1.5-1.5S9.3 8 8.5 8 7 8.7 7 9.5 7.7 11 8.5 11zm3.5 6.5c2.3 0 4.3-1.2 5.5-3H6c1.2 1.8 3.2 3 5.5 3z"/></svg>
+      </div>
+      <h3 class="drawer-username">
+    {{ request.user.first_name|default:request.user.username }}
+</h3>
+
+      <a href="{% url 'users:manageprofile' %}">Manage your profile</a>
+    </div>
+
+    <!-- Menu Links -->
+    <nav class="drawer-menu">
+      <a href="{% url 'services:index' %}" class="drawer-menu-item">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>My Home</span>
+      </a>
+      <a href="{% url 'cart:booking_history' %}" class="drawer-menu-item">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-7h4v4h-4z"/></svg>
+        <span>My Bookings </span>
+      </a>
+      <a href="{% url 'users:saveaddress' %}" class="drawer-menu-item">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm3.5-9c.8 0 1.5-.7 1.5-1.5S16.3 8 15.5 8 14 8.7 14 9.5s.7 1.5 1.5 1.5zm-7 0c.8 0 1.5-.7 1.5-1.5S9.3 8 8.5 8 7 8.7 7 9.5 7.7 11 8.5 11zm3.5 6.5c2.3 0 4.3-1.2 5.5-3H6c1.2 1.8 3.2 3 5.5 3z"/></svg>
+        <span>Saved Address</span>
+      </a>
+      <a href="{% url 'users:help' %}" class="drawer-menu-item">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm0-14c-2.2 0-4 1.8-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.2-1.8-4-4-4z"/></svg>
+        <span>Help & Support</span>
+      </a>
+      <a href="{% url 'users:settings' %}" class="drawer-menu-item">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19.4 13h-1.5c-.1-.6-.4-1.1-.8-1.5l1.1-1.1c.4-.4.4-1 0-1.4l-1.4-1.4c-.4-.4-1-.4-1.4 0l-1.1 1.1c-.4-.3-.9-.6-1.5-.8V6.6c0-.6-.4-1-1-1h-2c-.6 0-1 .4-1 1V8c-.6.1-1.1.4-1.5.8L7.8 7.7c-.4-.4-1-.4-1.4 0L4.9 9.1c-.4.4-.4 1 0 1.4l1.1 1.1c-.3.4-.6.9-.8 1.5H4.6c-.6 0-1 .4-1 1v2c0 .6.4 1 1 1h1.5c.1.6.4 1.1.8 1.5l-1.1 1.1c-.4.4-.4 1 0 1.4l1.4 1.4c.4.4 1 .4 1.4 0l1.1-1.1c.4.3.9.6 1.5.8v1.5c0 .6.4 1 1 1h2c.6 0 1-.4 1-1v-1.5c.6-.1 1.1-.4 1.5-.8l1.1 1.1c.4.4 1 .4 1.4 0l1.4-1.4c.4-.4.4-1 0-1.4l-1.1-1.1c.3-.4.6-.9.8-1.5h1.5c.6 0 1-.4 1-1v-2c0-.6-.4-1-1-1zm-7.5 2c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout Button -->
+     <a href="{% url 'users:logout' %}">
+    <button class="drawer-logout-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+      <span>Logout</span>
+    </button>
+     </a>
+  </div>
+
+  <!-- DRAWER OVERLAY (dim background) -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+<main class="page container">
+
+  <!-- HERO -->
+  <section class="hero hero-large">
+    <div class="hero-left">
+      <h1 class="hero-hi">
+    Hi 👋, 
+    {% if request.user.is_authenticated %}
+        {{ request.user.first_name|default:request.user.username }} !
+    {% else %}
+        welcome!
+    {% endif %}
+</h1>
+
+      <p class="hero-sub">Let's help you find trusted services near you.</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-image-large"
+        style="background-image: url({% static 'images/service_listing/hero.webp' %})"
+        role="img" aria-label="booking services">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FIXED LAYOUT CONTAINER -->
+  <div class="layout layout-wide">
+
+    <!-- LEFT FILTERS -->
+    <aside class="filters" aria-label="Filters">
+      <form id="filterForm" method="get">
+
+        <h3>Filter by</h3>
+
+        <!-- CATEGORY FILTER -->
+        <div class="filter-block">
+          <div class="filter-title">Categories (10)</div>
+          <div class="filter-options">
+            {% for value, label in category_choices %}
+              <label>
+                <input type="checkbox" name="category" value="{{ value }}"
+                       {% if selected_categories and value in selected_categories %}checked{% endif %}>
+                {{ label }}
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- PRICE FILTER -->
+        <div class="filter-block">
+          <div class="filter-title">Price</div>
+          <div class="filter-options">
+            <label><input type="checkbox" name="price" value="under_300" {% if 'under_300' in selected_prices %}checked{% endif %}>Under ₹300</label>
+            <label><input type="checkbox" name="price" value="300_499" {% if '300_499' in selected_prices %}checked{% endif %}>₹300 - ₹499</label>
+            <label><input type="checkbox" name="price" value="500_799" {% if '500_799' in selected_prices %}checked{% endif %}>₹500 - ₹799</label>
+            <label><input type="checkbox" name="price" value="800_1199" {% if '800_1199' in selected_prices %}checked{% endif %}>₹800 - ₹1,199</label>
+            <label><input type="checkbox" name="price" value="1200_1999" {% if '1200_1999' in selected_prices %}checked{% endif %}>₹1,200 - ₹1,999</label>
+            <label><input type="checkbox" name="price" value="2000_4999" {% if '2000_4999' in selected_prices %}checked{% endif %}>₹2,000 - ₹4,999</label>
+            <label><input type="checkbox" name="price" value="5000_plus" {% if '5000_plus' in selected_prices %}checked{% endif %}>₹5,000+</label>
+          </div>
+        </div>
+
+        <!-- RATING FILTER -->
+        <div class="filter-block">
+          <div class="filter-title">Rating</div>
+          <div class="filter-options">
+            <label><input type="radio" name="rating" value="5.0" {% if selected_rating == '5.0' %}checked{% endif %}>5★</label>
+            <label><input type="radio" name="rating" value="4.5" {% if selected_rating == '4.5' %}checked{% endif %}>4.5★ & up</label>
+            <label><input type="radio" name="rating" value="4.0" {% if selected_rating == '4.0' %}checked{% endif %}>4.0★ & up</label>
+            <label><input type="radio" name="rating" value="3.5" {% if selected_rating == '3.5' %}checked{% endif %}>3.5★ & up</label>
+            <label><input type="radio" name="rating" value="below_3" {% if selected_rating == 'below_3' %}checked{% endif %}>Below 3</label>
+          </div>
+        </div>
+
+        <!-- LOCATION FILTER -->
+        <div class="filter-block">
+          <div class="filter-title">Location</div>
+          <div class="filter-options">
+            <label><input type="checkbox" name="location" value="Delhi" {% if 'Delhi' in selected_locations %}checked{% endif %}>Delhi</label>
+            <label><input type="checkbox" name="location" value="Mumbai" {% if 'Mumbai' in selected_locations %}checked{% endif %}>Mumbai</label>
+            <label><input type="checkbox" name="location" value="Bengaluru" {% if 'Bengaluru' in selected_locations %}checked{% endif %}>Bengaluru</label>
+            <label><input type="checkbox" name="location" value="Chennai" {% if 'Chennai' in selected_locations %}checked{% endif %}>Chennai</label>
+            <label><input type="checkbox" name="location" value="Hyderabad" {% if 'Hyderabad' in selected_locations %}checked{% endif %}>Hyderabad</label>
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn primary">Apply</button>
+          <a href="{{ request.path }}" class="btn ghost">Clear</a>
+        </div>
+
+      </form>
+    </aside>
+
+
+    <!-- RIGHT CONTENT (Search + Cards) -->
+<section class="content" aria-label="Service results">
+
+    <form action="{% url 'services:search_services' %}" method="get" class="search-row search-row-large">
+
+        <input 
+            id="searchInput" 
+            class="search-input" 
+            type="search"
+            name="q"
+            placeholder="Search services (e.g. plumber, salon)"
+            aria-label="Search services"
+            required
+        >
+
+        <button id="searchBtn" type="submit" class="btn primary">
+            Search
+        </button>
+
+    </form>
+
+
+      <div id="cardsGrid" class="cards-grid-large" aria-live="polite">
+    {% for service in services %}
+    
+    <a href="{% url 'services:service_detail' service.slug %}" class="card-link">
+        <article class="card">
+          
+          <!-- CARD IMAGE -->
+          <div class="card-img" 
+               style="background-image: url('{{ service.image.url }}')" 
+               role="img"
+               aria-label="{{ service.name }}">
+          </div>
+          
+          <!-- CARD CONTENT -->
+          <div class="card-body">
+            
+            <!-- Title -->
+            <h3 class="card-title">{{ service.name }}</h3>
+
+            <!-- Description -->
+            <p class="card-sub">{{ service.description }}</p>
+
+            <!-- Rating + Price -->
+            <div class="card-meta">
+              <div class="rating">★ {{ service.rating }}</div>
+
+              <!-- FIXED: replaced <button> with <div> -->
+              <div class="price">From ₹{{ service.starting_price }}</div>
+            </div>
+
+          </div>
+        
+        </article>
+    </a>
+
+    {% endfor %}
+</div>
+
+
+      
+        
+
+    </section>
+
+  </div> <!-- END layout -->
+
+</main>
+
+
+  <footer class="site-footer container">
+    <div>© <span id="year"></span> • All rights reserved</div>
+  </footer>
+
+  <script src="{% static 'js/service_listing.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Booking Help Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+   <link rel="stylesheet" href="{% static 'css/help.css' %}"/>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="header-content">
+            <div class="top-bar">
+                <div class="logo"> E-service Support Hub</div>
+            </div>
+            
+            <h1>Need help with your reservation ?</h1>
+            
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="category-grid">
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #f0f8ff;">event</span>
+                <p class="tile-title">Booking Management</p>
+                <p class="tile-description">All documentation related to creating, modifying, or cancelling a service appointment.</p>
+            </div>
+
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #fff0f5;">receipt_long</span>
+                <p class="tile-title">Payments & Refunds</p>
+                <p class="tile-description">Questions about pricing, payment methods, transaction issues, and refund requests.</p>
+            </div>
+
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #f5fffa;">person_pin</span>
+                <p class="tile-title">Service Provider Info</p>
+                <p class="tile-description">Find details about your service provider, reviews, ratings, and contact information.</p>
+            </div>
+
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #f0fff0;">account_circle</span>
+                <p class="tile-title">Account & Profile</p>
+                <p class="tile-description">Managing your user profile, login issues, password reset, and notification preferences.</p>
+            </div>
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #f8f8ff;">devices</span>
+                <p class="tile-title">Technical Support</p>
+                <p class="tile-description">Help with using the website, mobile app errors, loading issues, and platform compatibility.</p>
+            </div>
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #fffaf0;">gavel</span>
+                <p class="tile-title">Disputes & Issues</p>
+                <p class="tile-description">Filing a complaint, dispute resolution process, and issues with service quality.</p>
+            </div>
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #e6e6fa;">local_offer</span>
+                <p class="tile-title">Offers & Promotions</p>
+                <p class="tile-description">Applying discount codes, understanding promotional terms, and loyalty rewards.</p>
+            </div>
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #fffff0;">verified_user</span>
+                <p class="tile-title">Safety & Trust</p>
+                <p class="tile-description">Our safety guidelines, privacy policy, and reporting inappropriate conduct.</p>
+            </div>
+            
+            <div class="category-tile">
+                <span class="material-icons tile-icon" style="background-color: #f0f8ff;">work_outline</span>
+                <p class="tile-title">Becoming a Provider</p>
+                <p class="tile-description">Information for professionals interested in offering their services on our platform.</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="articles-section">
+        <h2>Promoted Articles</h2>
+        <div class="articles-list">
+            <ul>
+                <li><a href="#">Step-by-Step Guide to Rescheduling Your Appointment</a></li>
+                <li><a href="#">How to Add a Tip After Your Service is Completed</a></li>
+                <li><a href="#">Understanding the Service Cancellation Policy</a></li>
+                <li><a href="#">What to do if Your Provider is Late</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Viewing and Downloading Your Payment Invoice</a></li>
+                <li><a href="#">How long does a refund take to process?</a></li>
+                <li><a href="#">Troubleshooting: My Promo Code Isn't Working</a></li>
+                <li><a href="#">Guide to Choosing the Right Service Category</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">How to Leave a Rating and Review for a Provider</a></li>
+                <li><a href="#">Managing Multiple Appointments in the Mobile App</a></li>
+                <li><a href="#">Contacting Customer Support for Urgent Issues</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-logo">
+                E-Service
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>BOOKING</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Partner Program</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="#">Home Cleaning</a></li>
+                        <li><a href="#">Tech Repair</a></li>
+                        <li><a href="#">Fitness Coaching</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                        <li><a href="#">Beauty & Wellness</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>RESOURCES</h4>
+                    <ul>
+                        <li><a href="#">Service Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Provider Toolkit</a></li>
+                        <li><a href="#">Safety Center</a></li>
+                        <li><a href="#">Site Map</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Billing Agreement</a></li>
+                        <li><a href="#">Consumer Rights</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

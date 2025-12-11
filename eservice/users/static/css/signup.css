@@ -1,0 +1,250 @@
+/* ===== Global Styling ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #9b59b6, #f78fb3, #d3d3d3);
+    background-size: 300% 300%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    animation: floatBg 9s ease infinite;
+}
+
+@keyframes floatBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) rotateX(15deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes focusGlow {
+    from { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.7); }
+    to { box-shadow: 0 0 0 10px rgba(155, 89, 182, 0); }
+}
+
+@keyframes labelSlide {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes buttonBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+}
+
+/* ===== Sign-up Box ===== */
+.signup-box {
+    background: #ffffff;
+    width: 400px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: slideInUp 0.8s ease-out, float 6s ease-in-out infinite;
+    animation-delay: 0s, 0.8s;
+}
+
+.signup-box:hover {
+    transform: translateY(-10px) translateZ(20px);
+    box-shadow: 0 30px 60px rgba(155, 89, 182, 0.3);
+}
+
+.signup-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #8e44ad;
+    font-size: 28px;
+    animation: labelSlide 0.8s ease-out 0.2s both;
+}
+
+/* ===== Form Fields ===== */
+.input-group {
+    margin-bottom: 20px;
+    animation: labelSlide 0.8s ease-out both;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Icons inside input */
+.input-wrapper i:not(.toggle-password) {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9b59b6;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    padding-left: 45px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 15px;
+    background: #f8f8f8;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+input:hover {
+    border-color: #9b59b6;
+    box-shadow: 0 4px 12px rgba(155, 89, 182, 0.15);
+}
+
+input:focus {
+    border-color: #9b59b6;
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(155, 89, 182, 0.4);
+    animation: focusGlow 0.6s ease-out;
+}
+
+/* ===== FIXED: Eye Icon Clickable ===== */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+}
+
+/* THE FIXED PART ↓   (NOW CLICKABLE) */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    cursor: pointer;
+    color: #9b59b6;
+    z-index: 9999;       /* ← ensures clickability */
+    pointer-events: auto;/* ← ensures JS receives click */
+}
+
+.toggle-password:hover {
+    color: #b565cc;
+}
+
+/* ===== Button ===== */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #8e44ad, #f78fb3);
+    color: white;
+    font-size: 17px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #9b59b6, #ff6b81);
+    transform: translateY(-3px);
+}
+
+button:active {
+    animation: buttonBounce 0.2s ease;
+}
+
+/* ===== Login Link ===== */
+.login-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.login-link a {
+    color: #8e44ad;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+}
+
+.login-link a::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    background: linear-gradient(90deg, #8e44ad, #f78fb3);
+    transition: width 0.3s ease;
+}
+
+.login-link a:hover::after {
+    width: 100%;
+}
+
+/* ===== Floating Circles Background ===== */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    animation: float 10s ease-in-out infinite;
+}
+
+body::before {
+    width: 400px;
+    height: 400px;
+    background: rgba(155, 89, 182, 0.2);
+    top: 50px;
+    left: 50px;
+}
+
+body::after {
+    width: 300px;
+    height: 300px;
+    background: rgba(247, 143, 179, 0.2);
+    bottom: 50px;
+    right: 50px;
+    animation-delay: -2s;
+}
+
+
+
+/* Remove Chrome/Edge default eye icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-webkit-textfield-decoration-container {
+    display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    pointer-events: none;
+    display:none;
+}

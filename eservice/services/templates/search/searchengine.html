@@ -1,0 +1,11 @@
+<form action="{% url 'services:search_services' %}" method="GET" class="search-row search-row-large">
+    <input 
+        class="search-input" 
+        type="search" 
+        name="q"
+        placeholder="Search services (e.g. plumber, salon)"
+        aria-label="Search services"
+        required
+    >
+    <button type="submit" class="btn primary">Search</button>
+</form>

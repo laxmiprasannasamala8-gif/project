@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+    
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <h1 class="page-title"><i class="fa-solid fa-cart-shopping"></i> Checkout</h1>
+
+    {% if messages %}
+        <div class="error-box">
+            {% for msg in messages %}
+                <p>{{ msg }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+    <!-- USER DETAILS -->
+    <div class="section">
+        <h2><i class="fa-solid fa-user"></i> Your Details</h2>
+
+        <div class="user-card">
+            <p><i class="fa-solid fa-id-badge"></i> {{ user.fullName }}</p>
+            <p><i class="fa-solid fa-envelope"></i> {{ user.email }}</p>
+            <p><i class="fa-solid fa-phone"></i> {{ user.phone }}</p>
+            <p><i class="fa-solid fa-location-dot"></i> {{ user.city }}</p>
+        </div>
+    </div>
+
+
+    <!-- SERVICE DETAILS -->
+    <div class="section">
+        <h2><i class="fa-solid fa-briefcase"></i> Service Details</h2>
+
+        {% for item in items %}
+        <div class="service-card">
+
+            <img src="{{ item.subservice.image.url }}" alt="service">
+
+            <div class="service-info">
+                <h3>{{ item.subservice.name }}</h3>
+                <p class="desc">{{ item.subservice.description|truncatewords:20 }}</p>
+                <p><strong>Price:</strong> ₹{{ item.subservice.price }}</p>
+                <p class="rating"><i class="fa-solid fa-star"></i> {{ item.subservice.rating }}/5</p>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- BOOKING INFORMATION -->
+    <div class="section">
+        <h2><i class="fa-solid fa-calendar-check"></i> Booking Information</h2>
+
+        <div class="booking-box">
+
+            <label><i class="fa-solid fa-calendar"></i> Select Date</label>
+            <input type="date" name="date" required>
+
+            <label><i class="fa-solid fa-clock"></i> Select Time Slot</label>
+            <select name="time_slot" required>
+                <option value="">-- Choose Slot --</option>
+                <option>09:00 AM - 11:00 AM</option>
+                <option>11:00 AM - 01:00 PM</option>
+                <option>02:00 PM - 04:00 PM</option>
+                <option>04:00 PM - 06:00 PM</option>
+            </select>
+
+            <div class="duration-3d">
+                <i class="fa-solid fa-hourglass-half"></i>
+                Estimated Duration: 2 Hours
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- PAYMENT METHODS -->
+    <div class="section">
+        <h2><i class="fa-solid fa-credit-card"></i> Payment Method</h2>
+
+        <div class="payment-options">
+
+            <label class="method">
+                <input type="radio" name="payment_method" value="UPI">
+                <i class="fa-brands fa-google-pay"></i> Google Pay / PhonePe / Paytm
+            </label>
+
+            <label class="method">
+                <input type="radio" name="payment_method" value="Card">
+                <i class="fa-regular fa-credit-card"></i> Debit / Credit Card
+            </label>
+
+            <label class="method">
+                <input type="radio" name="payment_method" value="NetBanking">
+                <i class="fa-solid fa-building-columns"></i> Net Banking
+            </label>
+
+            <label class="method">
+                <input type="radio" name="payment_method" value="Wallet">
+                <i class="fa-solid fa-wallet"></i> Wallet
+            </label>
+
+            <label class="method">
+                <input type="radio" name="payment_method" value="COD">
+                <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery
+            </label>
+
+        </div>
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+        <button type="button" class="cancel-btn"
+                onclick="window.location.href='{% url 'cart:delete_all' %}'">
+            <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button type="submit" class="book-btn">
+            <i class="fa-solid fa-check"></i> Book Now
+        </button>
+    </div>
+
+    </form>
+</div>
+
+</body>
+</html>

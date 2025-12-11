@@ -1,0 +1,123 @@
+:root{
+	--bg: #f4f6fb;
+	--card: #ffffff;
+	--accent: #7b2cbf;
+	--accent2: #ff3cac;
+	--muted: #7a7a85;
+	--soft-border: #eceef2;
+	--shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+*{box-sizing:border-box}
+body{
+	font-family: Inter, Roboto, Arial, Helvetica, sans-serif;
+	background: var(--bg);
+	color: #1f2937;
+	margin: 0;
+	padding: 28px;
+}
+
+.wrap{
+	max-width:1100px;
+	margin: 0 auto;
+}
+
+h1{
+	margin: 0 0 22px;
+	font-size: 28px;
+	font-weight: 700;
+	color: #0f1724;
+}
+
+.grid{
+	display: grid;
+	grid-template-columns: 420px 1fr;
+	gap: 28px;
+	align-items: start;
+}
+
+form{
+	background: var(--card);
+	padding: 22px;
+	border-radius: 12px;
+	box-shadow: var(--shadow);
+	border: 1px solid var(--soft-border);
+}
+
+.card{
+	background: var(--card);
+	padding: 18px;
+	border-radius: 12px;
+	box-shadow: var(--shadow);
+	border: 1px solid var(--soft-border);
+}
+
+label{
+	display:block;
+	font-size:0.9rem;
+	margin:10px 0 6px;
+	color:var(--muted);
+}
+
+input[type=text], input[type=tel]{
+	width:100%;
+	padding:12px 12px 12px 48px;
+	border:1px solid var(--soft-border);
+	border-radius:10px;
+	background:#fff;
+	font-size:0.95rem;
+	color:#111827;
+}
+
+input::placeholder{ color:#9aa0a6 }
+
+.actions{margin-top:16px;display:flex;gap:12px}
+
+button{padding:10px 14px;border:0;border-radius:8px;cursor:pointer;font-size:0.95rem}
+
+.btn-primary{
+	background: linear-gradient(90deg, var(--accent), var(--accent2));
+	color:#fff;
+	box-shadow: 0 6px 14px rgba(123,44,191,0.12);
+}
+
+.btn-muted{background:#f3f4f6;color:#111827;padding:8px 10px}
+
+.address-item{padding:12px;border-radius:10px;background:#fff;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,0.03);display:flex;justify-content:space-between;gap:12px}
+
+.address-meta{font-size:0.97rem}
+
+.address-small{font-size:0.86rem;color:var(--muted);margin-top:6px}
+
+.controls{display:flex;gap:8px;align-items:center}
+
+.chip{padding:6px 10px;border-radius:999px;background:#f8fafc;font-size:0.82rem;color:var(--muted);border:1px solid var(--soft-border)}
+
+.count-chip{font-weight:700}
+
+.empty{color:var(--muted);padding:20px;text-align:center}
+
+/* field with icon inside input */
+.field{position:relative;margin-bottom:12px}
+.field .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--accent);background:rgba(123,44,191,0.06);pointer-events:none}
+.field input{width:100%;padding:12px 12px 12px 52px;border:1px solid var(--soft-border);border-radius:10px}
+.field:focus-within .icon{color:var(--accent2);background:rgba(255,60,172,0.08)}
+
+@media(max-width:920px){
+	.grid{grid-template-columns: 1fr}
+	form{order:0}
+}
+
+/* highlight for recently saved address */
+.highlight{background:linear-gradient(90deg, rgba(255,236,179,0.6), rgba(255,244,208,0.6));border-radius:8px;padding:10px}
+
+/* toast */
+#savedToast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none}
+#savedToast.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* Right-card default address box */
+.default-box{padding:14px;border-radius:10px;background:#fbfdff;border:1px solid #eef3f7}
+.default-box strong{font-size:1.05rem}
+
+.list-actions button{padding:8px 10px;border-radius:8px}
+.list-actions .btn-primary{padding:8px 12px;border-radius:8px}

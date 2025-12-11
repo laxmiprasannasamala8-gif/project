@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My Booking History</title>
+  <link rel="stylesheet" href="{% static 'css/booking_history.css' %}">
+</head>
+
+<body>
+
+<div class="history-wrapper">
+  <h1>My Booking History</h1>
+
+  <!-- BOOKING LIST -->
+  {% if bookings %}
+  <div class="bookings-grid" id="bookingsGrid">
+
+    {% for b in bookings %}
+    <article class="booking-card"
+             data-status="{{ b.status }}"
+             data-name="{{ b.service_name|lower }}">
+
+      <!-- FIXED: Image field handling -->
+      {% if b.service_image %}
+    <img src="{{ b.service_image.url }}" alt="{{ b.service_name }}" class="booking-thumb">
+{% else %}
+    <img src="{% static 'images/no-image.png' %}" alt="No Image" class="booking-thumb">
+{% endif %}
+
+      />
+
+      <div class="booking-body">
+
+        <h3 class="service-title">{{ b.service_name }}</h3>
+
+        <p class="meta">
+          <span class="date">Booked on {{ b.created_at|date:"M d, Y" }}</span>
+          • 
+          <span class="status status-{{ b.status|lower }}">
+            {{ b.status }}
+          </span>
+        </p>
+
+        <p class="desc">{{ b.service_description|truncatewords:25 }}</p>
+
+        <div class="booking-details">
+          <div><strong>Price:</strong> ₹{{ b.price_at_booking }}</div>
+          <div><strong>Qty:</strong> {{ b.quantity }}</div>
+          <div><strong>Date:</strong> {{ b.date }}</div>
+          <div><strong>Slot:</strong> {{ b.time_slot }}</div>
+          <div><strong>Duration:</strong> {{ b.estimated_duration }}</div>
+
+          {% if b.tags_list %}
+          <div class="tags">
+            {% for t in b.tags_list %}
+              <span class="tag">{{ t }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="booking-actions">
+          <a class="btn details-btn" href="{% url 'cart:booking_detail' b.id %}">
+            View details
+          </a>
+
+          {% if b.status != "Cancelled" %}
+          <button class="btn cancel-btn"
+                  type="button"
+                  onclick="cancelBookingAjax({{ b.id }}, this)">
+            Cancel
+          </button>
+          {% endif %}
+
+          <!-- NEW DELETE BUTTON -->
+    <button class="btn delete-btn" type="button"
+            onclick="deleteBooking({{ b.id }})">
+        Delete
+    </button>
+        </div>
+
+      </div>
+    </article>
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+    <p class="empty">You have no bookings yet.</p>
+  {% endif %}
+</div>
+
+<script src="{% static 'js/booking_history.js' %}"></script>
+
+</body>
+</html>

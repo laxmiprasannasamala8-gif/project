@@ -1,0 +1,291 @@
+/* Basic Reset and Variables */
+:root {
+    --pink: #ff4fa3; 
+    --purple-light: #b144ff; 
+    --purple-dark: #6e0099;
+    --grey-dark: #2d2d33;
+    --grey-medium: #5a5a66;
+
+    --text-light: #fff;
+    --text-dark: #333;
+    --link-color: #ff4fa3;
+    --tile-border: #f0f0f0;
+    --footer-bg: #1f1b24;   /* DARK GREY-PURPLE */
+    --blue-link: #ff4fa3;   /* changed to pink */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: var(--text-light);
+    color: var(--text-dark);
+}
+
+/* --- 1. Hero/Header Section (Pink–Purple Gradient) --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--pink), var(--purple-light), var(--purple-dark));
+    color: var(--text-light);
+    padding: 30px 0 100px 0;
+    position: relative;
+    background-size: cover;
+    background-position: center top;
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.top-bar {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.logo {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+.logo span {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.login-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 0.9em;
+}
+.login-links a:first-child {
+    font-weight: 500;
+}
+
+.header-content h1 {
+    font-size: 2.2em;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Search Bar Styling */
+.search-bar-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--text-light);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    height: 48px;
+    position: relative;
+    border: 1px solid #ccc;
+    max-width: 600px;
+    margin: 0 auto 10px auto;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 10px 15px 10px 45px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #888;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: #888;
+}
+
+.popular-searches {
+    font-size: 0.85em;
+    color: #ccc;
+}
+
+.popular-searches a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 5px;
+}
+.popular-searches a:hover {
+    text-decoration: underline;
+}
+
+/* --- 2. Main Content (Category Grid) --- */
+.main-content {
+    background-color: var(--text-light);
+    padding: 50px 20px;
+    transform: translateY(-50px);
+    z-index: 10;
+    position: relative;
+}
+
+.category-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-tile {
+    padding: 25px;
+    border: 1px solid var(--tile-border);
+    border-radius: 8px;
+    text-align: center;
+    transition: box-shadow 0.3s;
+    cursor: pointer;
+    min-height: 200px;
+    background-color: var(--text-light);
+}
+
+.category-tile:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon Styling */
+.tile-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--purple-light) !important; 
+    padding: 12px;
+    border-radius: 50%;
+    background-color: #ffe6f3;  /* soft pink bg */
+}
+
+.tile-title {
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.tile-description {
+    font-size: 0.8em;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* --- 3. Promoted Articles Section --- */
+.articles-section {
+    background-color: #f8f8f8;
+    padding: 50px 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.articles-section h2 {
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    font-size: 1.5em;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.articles-list {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+}
+
+.articles-list ul {
+    list-style-type: none;
+    flex-basis: 33.33%;
+}
+
+.articles-list li {
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    padding-left: 1.2em;
+    position: relative;
+}
+
+.articles-list li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-weight: bold;
+    font-size: 1.2em;
+    line-height: 0.8;
+}
+
+.articles-list a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+.articles-list a:hover {
+    text-decoration: underline;
+}
+
+/* --- 4. Footer Section (Grey–Purple) --- */
+.footer-section {
+    background-color: var(--footer-bg);
+    color: #bbb;
+    padding: 50px 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 1px solid #3d3645;
+    padding-top: 30px;
+}
+
+.footer-logo {
+    flex-basis: 25%;
+    font-size: 1.2em;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-links div {
+    flex-basis: 25%;
+}
+
+.footer-links h4 {
+    color: var(--text-light);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 0.85em;
+}
+
+.footer-links a:hover {
+    color: var(--pink);
+}

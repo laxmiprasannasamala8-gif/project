@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{% static 'css/cart_summary.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-content">
+        <span>Order Summary</span>
+
+        <div class="cart-icon-container">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count">{{ cart.total_items }}</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="container">
+
+{% if items %}
+    {% for item in items %}
+    <div class="service-box">
+
+        <!-- IMAGE -->
+        <div class="image-box">
+            <img src="{{ item.subservice.image.url }}" alt="{{ item.subservice.name }}">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="details">
+            <h3>{{ item.subservice.name }}</h3>
+
+            <p><strong>Description:</strong> {{ item.subservice.description|truncatewords:25 }}</p>
+
+            <p><strong>Location:</strong> {{ item.subservice.location }}</p>
+
+            <p><strong>Rating:</strong> ⭐ {{ item.subservice.rating }}  
+                ({{ item.subservice.review_count }} reviews)
+            </p>
+
+            <p><strong>Tags:</strong>
+                {% for tag in item.subservice.tags_list %}
+                    <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </p>
+
+            <p><strong>Price:</strong> ₹{{ item.subservice.price }}</p>
+
+            <!-- QUANTITY CONTROL -->
+            <div class="qty-row">
+                <a href="{% url 'cart:decrease' item.id %}" class="qty-btn">−</a>
+                <span class="qty">{{ item.quantity }}</span>
+                <a href="{% url 'cart:increase' item.id %}" class="qty-btn">+</a>
+            </div>
+
+            <!-- REMOVE -->
+            <a href="{% url 'cart:delete' item.id %}" class="delete-btn">Remove</a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <!-- TOTAL -->
+    <div class="payment-box">
+        <h3>Order Total</h3>
+        <p><strong>Total:</strong> ₹{{ total }}</p>
+
+        <button class="book-btn" onclick="window.location.href='{% url 'cart:checkout' %}'">
+            Proceed to Checkout
+        </button>
+    </div>
+
+{% else %}
+    <p class="empty-cart">Your cart is empty.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

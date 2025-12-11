@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saved Address</title>
+    <link rel="stylesheet" href="{% static 'css/saveaddress.css' %}"/>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Manage Your Saved Address</h1>
+        <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div style="display:flex;gap:12px;align-items:center">
+                <a id="addAddressBtn" class="btn-primary" style="padding:8px 10px;font-size:0.95rem" href="{% static 'add-address.html' %}" target="_blank" rel="noopener">Add Address</a>
+                <div style="font-size:0.95rem;color:var(--muted)">Add and manage delivery addresses</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <strong>Your Address</strong>
+                <span class="chip" id="countChip">0</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Right column: default + list (inline form removed) -->
+            <div class="card" style="width:100%;">
+                <div id="defaultAddress" style="margin-bottom:12px"></div>
+                <div id="addressList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="savedToast" aria-live="polite"></div>
+    </form>
+
+    <script src="{% static 'js/saveaddress.js' %}"></script>
+</body>
+</html>

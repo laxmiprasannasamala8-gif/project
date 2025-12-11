@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Booking - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/settings.css' %}"/>
+</head>
+<body>
+
+    <!-- Navigation Tabs -->
+
+    <!-- ============ SETTINGS PAGE CONTENT ============ -->
+    <div id="settings" class="page-content active">
+        <div class="settings-header">
+            <h1><i class="fas fa-cogs"></i> Settings</h1>
+            <p>Manage your service booking preferences and account settings</p>
+        </div>
+
+        <div class="settings-container">
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3><i class="fas fa-calendar-check"></i> Booking Preferences</h3>
+                    <div class="form-group">
+                        <label>Default Booking Duration (minutes)</label>
+                        <select>
+                            <option>30</option>
+                            <option selected>60</option>
+                            <option>90</option>
+                            <option>120</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Advance Booking Notice (days)</label>
+                        <input type="number" placeholder="Number of days" value="7" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Maximum Bookings Per Day</label>
+                        <input type="number" placeholder="Enter maximum bookings" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>Allow Same-Day Bookings</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="saveBookingSettings()">Save Preferences</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-dollar-sign"></i> Pricing & Payment Settings</h3>
+                    <div class="form-group">
+                        <label>Service Rate (per hour)</label>
+                        <input type="number" placeholder="Enter hourly rate" value="50" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select>
+                            <option selected>USD ($)</option>
+                            <option>EUR (€)</option>
+                            <option>GBP (£)</option>
+                            <option>CAD ($)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit Required (%)</label>
+                        <input type="number" placeholder="Enter deposit percentage" value="20" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>Enable Payment Online</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="savePricingSettings()">Save Pricing</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-bell"></i> Notification Preferences</h3>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>Email Notifications</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>SMS Notifications</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>Push Notifications</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <span>Marketing Emails</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-globe"></i> Preferences</h3>
+                    <div class="form-group">
+                        <label>Timezone</label>
+                        <select>
+                            <option>Eastern Time (ET)</option>
+                            <option selected>Central Time (CT)</option>
+                            <option>Mountain Time (MT)</option>
+                            <option>Pacific Time (PT)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Language</label>
+                        <select>
+                            <option selected>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Format</label>
+                        <select>
+                            <option selected>MM/DD/YYYY</option>
+                            <option>DD/MM/YYYY</option>
+                            <option>YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-credit-card"></i> Billing Information</h3>
+                    <div class="form-group">
+                        <label>Billing Name</label>
+                        <input type="text" placeholder="Name on billing account" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Billing Address</label>
+                        <input type="text" placeholder="Street address" value="123 Main St">
+                    </div>
+                    <div class="form-group">
+                        <label>City, State, ZIP</label>
+                        <input type="text" placeholder="City, State, ZIP" value="Springfield, IL 62701">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="updateBilling()">Update Billing</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-trash"></i> Danger Zone</h3>
+                    <p style="color: #666; margin-bottom: 15px;">Irreversible actions that cannot be undone.</p>
+                    <div class="btn-group">
+                        <button class="btn" style="background-color: #ff6b6b; color: white;" onclick="deactivateAccount()">Deactivate Account</button>
+                        <button class="btn" style="background-color: #c92a2a; color: white;" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification-toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-logo">
+                E-Service
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>BOOKING</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Partner Program</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="#">Home Cleaning</a></li>
+                        <li><a href="#">Tech Repair</a></li>
+                        <li><a href="#">Fitness Coaching</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>RESOURCES</h4>
+                    <ul>
+                        <li><a href="#">Service Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Provider Toolkit</a></li>
+                        <li><a href="#">Safety Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Consumer Rights</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/settings.js' %}"></script>
+</body>
+</html>

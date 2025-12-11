@@ -1,0 +1,81 @@
+/* Container */
+.search-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+    font-family: "Inter", sans-serif;
+}
+
+/* Titles */
+.search-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 25px 0 10px 0;
+    color: #444;
+}
+
+/* GRID LAYOUT - 4 CARDS PER ROW */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* IMAGE */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* BODY */
+.card-body {
+    padding: 12px 15px;
+}
+
+.card-body h4 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-body p {
+    margin: 0 0 6px;
+    color: #666;
+    font-size: 14px;
+}
+
+.price {
+    color: #3b82f6;
+    font-weight: 700;
+}
+
+.location {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.empty-msg {
+  color:#777;
+}

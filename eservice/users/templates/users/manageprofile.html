@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/manageprofile.css' %}"/>
+ 
+</head>
+
+<body>
+
+  <div class="content">
+    <h2>Edit Your Profile</h2>
+    
+   <div class="profile-pic" {% if profile.profile_image %} style="background-image:url('{{ profile.profile_image.url }}'); background-size:cover; color:transparent;" {% endif %}>Image
+      <!-- FIXED ICON (label triggers file input) -->
+    <label for="profile_image_input" class="add-icon">
+        <i class="fas fa-plus"></i>
+    </label>
+    </div>
+    <div class="add-pic-btn">Change picture</div>
+    
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" id="profile_image_input" name="profile_image" style="display:none;" accept="image/*" />
+    <label>Full name</label>
+    <div class="input-group">
+      <i class="fas fa-user input-icon"></i>
+      <input type="text" id="full_name" name="full_name" value="{{ profile.full_name }}"/>
+    </div>
+
+    <label>Email</label>
+    <div class="input-group">
+      <i class="fas fa-envelope input-icon"></i>
+      <input type="text" id="email" name="email" value="{{ profile.email }}" />
+    </div>
+
+    <label>City</label>
+    <div class="input-group">
+      <i class="fas fa-map-marker-alt input-icon"></i>
+      <input type="text" id="city" name="city" value="{{ profile.city }}"  />
+    </div>
+
+    <label>Phone Number</label>
+    <div class="input-group">
+      <i class="fas fa-phone input-icon"></i>
+      <input type="text" id="phone" name="phone" value="{{ profile.phone }}" />
+    </div>
+    
+    <button type="submit" class="btn btn-gradient">Save</button>
+  </div>
+  
+</form>
+  <script src="{% static 'js/manageprofile.js' %}">
+   
+  </script>
+
+</body>
+</html>

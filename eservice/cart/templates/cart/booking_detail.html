@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Booking #{{ booking.id }}</title>
+  <link rel="stylesheet" href="{% static 'css/booking_history.css' %}">
+</head>
+<body>
+<div class="detail-wrapper">
+  <a class="back" href="{% url 'cart:booking_history' %}">&larr; Back to history</a>
+
+  <div class="detail-card">
+    <img src="{{ booking.service_image.url }}" alt="{{ booking.service_name }}" class="detail-thumb" />
+    <div class="detail-body">
+      <h1>{{ booking.service_name }}</h1>
+      <p class="status">Status: <strong>{{ booking.status }}</strong></p>
+
+      <p class="desc">{{ booking.service_description }}</p>
+
+      <div class="info-grid">
+        <div><strong>Booked on:</strong> {{ booking.created_at|date:"M d, Y H:i" }}</div>
+        <div><strong>Service date:</strong> {{ booking.date }}</div>
+        <div><strong>Time slot:</strong> {{ booking.time_slot }}</div>
+        <div><strong>Quantity:</strong> {{ booking.quantity }}</div>
+        <div><strong>Estimated duration:</strong> {{ booking.estimated_duration }}</div>
+        <div><strong>Location:</strong> {{ booking.service_location }}</div>
+        <div><strong>Price:</strong> ₹{{ booking.price_at_booking }}</div>
+        <div><strong>Additional:</strong> ₹{{ booking.additional_charges }}</div>
+        <div><strong>Total Paid:</strong> ₹{{ booking.total_amount }}</div>
+        <div><strong>Payment:</strong> {{ booking.payment_method }} {% if booking.payment_reference %} (Ref: {{ booking.payment_reference }}){% endif %}</div>
+      </div>
+
+      {% if booking.status != "Cancelled" %}
+      <div class="detail-actions">
+        <a class="btn cancel-btn" href="{% url 'cart:cancel_booking' booking.id %}" onclick="return confirm('Cancel this booking?');">Cancel Booking</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</body>
+</html>

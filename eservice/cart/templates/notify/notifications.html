@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Center (Functional)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/notifications.css' %}"/>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="header-content">
+            <div class="top-bar">
+                <div class="logo">App Notifications</div>
+                <div class="login-links">
+                </div>
+            </div>
+            
+            <h1>Your Alerts and Recommendations</h1>
+            
+            <div class="action-bar">
+                <button class="active" data-filter="all">All Notifications</button>
+                <button data-filter="offer">Offers & Deals</button>
+                <button data-filter="update">Service Updates</button>
+                <button data-filter="system">System Alerts</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="notification-feed">
+
+            <div class="notification-card unread" data-category="offer">
+                <span class="material-icons notification-icon">percent</span>
+                <div class="notification-details">
+                    <p class="notification-title">🎉 **Mega Festival Discount Activated!**</p>
+                    <p class="notification-body">Get **40% OFF** on all Home Appliance services for the next 48 hours. Use code: **FEST40**.</p>
+                    <p class="notification-action"><a href="#">Shop Now and Save ></a></p>
+                    <p class="notification-time">Just now</p>
+                </div>
+            </div>
+
+            <div class="notification-card" data-category="offer">
+                <span class="material-icons notification-icon">star_rate</span>
+                <div class="notification-details">
+                    <p class="notification-title">✨ **Recommended Service: Deep Sofa Cleaning**</p>
+                    <p class="notification-body">Customers near you loved this service! Book now for a limited-time introductory price of ₹999.</p>
+                    <p class="notification-action"><a href="#">Check Availability ></a></p>
+                    <p class="notification-time">2 hours ago</p>
+                </div>
+            </div>
+
+            <div class="notification-card" data-category="update">
+                <span class="material-icons notification-icon" style="color: #4CAF50; background-color: #E8F5E9;">check_circle</span>
+                <div class="notification-details">
+                    <p class="notification-title">✅ **Order #SRV8493 Completed**</p>
+                    <p class="notification-body">Your AC Repair service is now finished. Please leave a rating for Technician Rahul.</p>
+                    <p class="notification-action"><a href="#">Rate Your Experience ></a></p>
+                    <p class="notification-time">Yesterday, 4:30 PM</p>
+                </div>
+            </div>
+
+            <div class="notification-card unread" data-category="offer">
+                <span class="material-icons notification-icon" style="color: #F44336; background-color: #FFEBEE;">timer</span>
+                <div class="notification-details">
+                    <p class="notification-title">⏰ **Offer Ending Soon!**</p>
+                    <p class="notification-body">Your ₹200 wallet cashback offer expires tonight! Don't miss out on free service credits.</p>
+                    <p class="notification-action"><a href="#">Use Cashback Now ></a></p>
+                    <p class="notification-time">1 day ago</p>
+                </div>
+            </div>
+
+            <div class="notification-card" data-category="system">
+                <span class="material-icons notification-icon" style="color: #2196F3; background-color: #E3F2FD;">info</span>
+                <div class="notification-details">
+                    <p class="notification-title">📢 **Updated Service Policy**</p>
+                    <p class="notification-body">We've updated our rescheduling policy for services booked after 1st December. Please review the changes.</p>
+                    <p class="notification-action"><a href="#">Read Policy Changes ></a></p>
+                    <p class="notification-time">3 days ago</p>
+                </div>
+            </div>
+
+            <div class="notification-card" data-category="update">
+                <span class="material-icons notification-icon" style="color: #FFA000; background-color: #FFFDE7;">directions_run</span>
+                <div class="notification-details">
+                    <p class="notification-title">🛠️ **Technician On The Way**</p>
+                    <p class="notification-body">Technician Anil is now en route for your plumbing job (SRV8501). ETA is 15 minutes.</p>
+                    <p class="notification-action"><a href="#">Track Location ></a></p>
+                    <p class="notification-time">5 minutes ago</p>
+                </div>
+            </div>
+            
+            <div class="notification-card" data-category="system">
+                <span class="material-icons notification-icon" style="color: #9C27B0; background-color: #F3E5F5;">build</span>
+                <div class="notification-details">
+                    <p class="notification-title">🚨 **Scheduled Maintenance Alert**</p>
+                    <p class="notification-body">Our payment gateway will undergo maintenance tonight from 2 AM to 4 AM. Booking may be temporarily unavailable.</p>
+                    <p class="notification-action"><a href="#">View Schedule ></a></p>
+                    <p class="notification-time">4 days ago</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="promoted-section">
+        <div class="sidebar-container">
+            <h2>Explore More Categories</h2>
+            <div class="promoted-grid">
+                
+                <div class="promoted-card">
+                    <span class="material-icons">local_florist</span>
+                    <p>Gardening Services</p>
+                </div>
+                
+                <div class="promoted-card">
+                    <span class="material-icons">construction</span>
+                    <p>Plumbing & Carpentry</p>
+                </div>
+                
+                <div class="promoted-card">
+                    <span class="material-icons">school</span>
+                    <p>Online Tutoring</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        &copy; 2025 Service Notifications Pvt. Ltd. | <a href="#" style="color: #fff;">Privacy Policy</a> | <a href="#" style="color: #fff;">Help Center</a>
+    </footer>
+
+    <script src="{% static 'js/notifications.js' &}"></script>
+</body>
+</html>

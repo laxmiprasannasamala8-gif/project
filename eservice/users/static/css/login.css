@@ -1,0 +1,308 @@
+/* Font */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+
+  /* Floating gradient background */
+  background: linear-gradient(135deg, #b26eff, #ff80c8, #b9c0d1);
+  background-size: 300% 300%;
+  animation: floatBg 9s ease infinite;
+}
+
+/* Animation for floating gradient */
+@keyframes floatBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Form entrance animation */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotateX(15deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* Floating form animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Button bounce animation */
+@keyframes buttonBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+}
+
+/* Input focus glow animation */
+@keyframes focusGlow {
+  from {
+    box-shadow: 0 0 0 0 rgba(187, 112, 255, 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(187, 112, 255, 0);
+  }
+}
+
+/* Label animation */
+@keyframes labelSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Login container */
+form {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.15);
+  width: 330px;
+  animation: slideInUp 0.8s ease-out, float 6s ease-in-out infinite;
+  animation-delay: 0s, 0.8s;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #3d2f58;
+  animation: labelSlide 0.8s ease-out 0.2s both;
+  letter-spacing: 0.5px;
+}
+
+label {
+  font-weight: 600;
+  color: #4c3d60;
+  display: inline-block;
+  animation: labelSlide 0.8s ease-out both;
+  transition: all 0.3s ease;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  padding-left: 40px;
+  border: 1px solid #c4bcd3;
+  border-radius: 6px;
+  margin-top: 5px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+  animation: labelSlide 0.8s ease-out both;
+  box-sizing: border-box;
+  background-image: linear-gradient(#ffffff, #ffffff);
+  background-origin: content-box;
+  background-clip: content-box;
+  position: relative;
+  z-index: 1;
+}
+
+input:hover {
+  border-color: #bb70ff;
+  box-shadow: 0 4px 12px rgba(187, 112, 255, 0.15);
+  transform: translateZ(5px);
+}
+
+input:focus {
+  border-color: #bb70ff;
+  outline: none;
+  box-shadow: 0 0 15px rgba(187, 112, 255, 0.4);
+  animation: focusGlow 0.6s ease-out;
+  transform: translateZ(8px);
+}
+
+/* Input group with icons */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  animation: labelSlide 0.8s ease-out both;
+}
+
+.input-group i:not(.toggle-password) {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a457ff;
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 20;
+  opacity: 1;
+  visibility: visible;
+}
+
+.input-group input {
+  padding-left: 40px;
+  margin-top: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.password-group input {
+  padding-left: 40px;
+  padding-right: 45px;
+}
+
+.input-group input:focus {
+  border-color: #bb70ff;
+  outline: none;
+  box-shadow: 0 0 15px rgba(187, 112, 255, 0.4);
+  background-image: linear-gradient(#ffffff, #ffffff);
+  background-origin: content-box;
+  background-clip: content-box;
+  animation: focusGlow 0.6s ease-out;
+  transform: translateZ(8px);
+}
+
+/* Password toggle eye icon */
+.password-group {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #a457ff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  z-index: 30;
+  user-select: none;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.toggle-password:hover {
+  color: #8a3be2;
+  transform: translateY(-50%) scale(1.15);
+}
+
+.toggle-password:active {
+  animation: buttonBounce 0.2s ease;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #a457ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+  animation: labelSlide 0.8s ease-out both;
+  animation-delay: 0.1s;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  background-color: #8a3be2;
+  transform: translateZ(10px) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(164, 87, 255, 0.4);
+}
+
+button:active {
+  animation: buttonBounce 0.2s ease;
+  transform: translateZ(5px) translateY(0);
+}
+
+p {
+  text-align: center;
+  margin-top: 12px;
+  animation: labelSlide 0.8s ease-out both;
+  animation-delay: 0.2s;
+}
+
+a {
+  color: #6a1b9a;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6a1b9a, #bb70ff);
+  transition: width 0.3s ease;
+}
+
+a:hover {
+  color: #bb70ff;
+  transform: translateZ(5px);
+}
+
+a:hover::after {
+  width: 100%;
+}
+.error-message {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+
+/* Remove Chrome/Edge default eye icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-webkit-textfield-decoration-container {
+    display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    pointer-events: none;
+    display:none;
+}

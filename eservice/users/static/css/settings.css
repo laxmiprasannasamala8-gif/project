@@ -1,0 +1,342 @@
+/* Basic Reset and Variables (Updated Colors) */
+:root {
+    --pink: #ff66b3;
+    --purple: #9b59b6;
+    --grey: #bdc3c7;
+
+    --gradient-ppg: linear-gradient(to right, var(--pink), var(--purple), var(--grey));
+
+    --purple-dark: #320063; 
+    --purple-light: #5d2595; 
+    --text-light: #fff;
+    --text-dark: #333;
+    --link-color: #007bff;
+    --tile-border: #f0f0f0;
+    --footer-bg: #031226;
+    --blue-link: #4285f4;
+    --bg-dark: #1e1e1e;
+    --bg-medium: #2a2a2a;
+    --nav-active-bg: #404040;
+    --primary-color: #d13438;
+    --hover-color: #383838;
+    --border-color: #383838;
+    --accent-green: #6bc444;
+    --info-bg: #0078d4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+
+    /* ★ Page background updated */
+    background: var(--gradient-ppg);
+    color: var(--text-dark);
+}
+
+/* --- Navigation Tabs --- */
+.nav-tabs {
+    display: flex;
+    background-color: var(--text-light);
+    border-bottom: 2px solid var(--tile-border);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-tab {
+    padding: 15px 25px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 1em;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.nav-tab.active {
+    color: var(--purple-light);
+    border-bottom-color: var(--purple-light);
+}
+
+.nav-tab:hover {
+    color: var(--purple-dark);
+}
+
+/* --- Page Content --- */
+.page-content {
+    display: none;
+}
+
+.page-content.active {
+    display: block;
+}
+
+/* --- Settings Page Styles --- */
+.settings-header {
+    /* ★ Gradient background */
+    background: var(--gradient-ppg);
+    color: var(--text-light);
+    padding: 30px 0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.settings-header h1 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.settings-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 50px 20px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.settings-card {
+    background-color: var(--text-light);
+    border: 1px solid var(--tile-border);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.settings-card h3 {
+    color: var(--purple-dark);
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-card i {
+    color: var(--purple-light);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--tile-border);
+    border-radius: 4px;
+    font-size: 0.95em;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 2px rgba(93, 37, 149, 0.1);
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-green);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* --- UPDATED BUTTON COLORS --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95em;
+    transition: all 0.3s;
+}
+
+/* ★ All main buttons follow same theme */
+.btn-primary {
+    background: var(--gradient-ppg);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    filter: brightness(0.9);
+}
+
+/* ★ Secondary buttons remain light */
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: var(--text-dark);
+    border: 1px solid var(--tile-border);
+}
+
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* DO NOT MODIFY DELETE & DEACTIVATE – you can paste your styles here */
+
+/* Notification */
+.notification-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--info-bg);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 4px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.notification-toast.show {
+    opacity: 1;
+}
+
+/* Footer */
+.footer-section {
+    background-color: var(--footer-bg);
+    color: #888;
+    padding: 50px 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 1px solid #1a2c42;
+    padding-top: 30px;
+}
+
+.footer-logo {
+    flex-basis: 25%;
+    font-size: 1.2em;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-links div {
+    flex-basis: 25%;
+}
+
+.footer-links h4 {
+    color: var(--text-light);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85em;
+}
+
+.footer-links a:hover {
+    color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

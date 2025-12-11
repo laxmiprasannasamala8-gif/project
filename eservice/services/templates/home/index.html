@@ -1,0 +1,297 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Service — Home</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <!-- NAVBAR (separate section) -->
+  <header class="site-nav" role="banner">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <div class="brand-circle" aria-hidden="true">ES</div>
+        <div class="brand-name">E-Service</div>
+      </div>
+
+      <div class="nav-right">
+        <a class="profile-btn" href="{% url 'users:login' %}" aria-label="Profile / Login">
+          <!-- simple person svg -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12C14.7614 12 17 9.7614 17 7C17 4.2386 14.7614 2 12 2C9.2386 2 7 4.2386 7 7C7 9.7614 9.2386 12 12 12Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 21C4 17.134 7.5817 14 12 14C16.4183 14 20 17.134 20 21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <a class="btn btn-login" href="{% url 'users:login' %}">Login</a>
+        <a class="btn btn-signup" href="{% url 'users:signup' %}">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (placeholder background; text directly on image) -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Book Trusted Services Near You</h1>
+      <p class="hero-sub">Fast • Reliable • Verified professionals</p>
+      <div class="hero-actions">
+        <button id="exploreBtn" class="btn btn-primary">Explore now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS: three large cards under hero -->
+  <section class="stats container" aria-label="Key numbers">
+    <div class="stat-card">
+      <div class="stat-number">50,000+</div>
+      <div class="stat-text">Happy customers</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">5,000+</div>
+      <div class="stat-text">Service providers</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">24×7</div>
+      <div class="stat-text">Support</div>
+    </div>
+  </section>
+
+  <!-- SERVICES slider: shows 3 cards at a time, total 9; slide by 3 -->
+  <main>
+    <section class="services container" id="services">
+      <div class="services-head">
+        <h2>Our Services</h2>
+        <a class="see-more" href="{% url 'users:login' %}">See more services →</a>
+      </div>
+
+      <div class="slider-wrap">
+        <button class="arrow left" id="prevBtn" aria-label="Previous services">&lt;</button>
+
+        <div class="slider-viewport" id="viewport" tabindex="0" aria-roledescription="carousel">
+          <div class="slider-track" id="track">
+            <!-- 9 service cards (replace images as needed) -->
+            <!-- Card 1 -->
+             <a href="{% url 'users:login' %}"></a>
+            <article class="service-card">
+              <img src="{% static 'images/home/beauty.jpg' %}" alt="Beauty & Spa">
+              <div class="svc-body">
+                <h3>Beauty & Spa</h3>
+                <p class="muted small">Salon at home</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.8</span>
+                  <button class="price-btn">From ₹499</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 2 -->
+             <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/sanitization.jpg' %}" alt="Sanitization">
+              <div class="svc-body">
+                <h3>Sanitization</h3>
+                <p class="muted small">Home & office</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.7</span>
+                  <button class="price-btn">From ₹799</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/appliance.jpg' %}" alt="Appliance Repair">
+              <div class="svc-body">
+                <h3>Appliance Repair</h3>
+                <p class="muted small">AC • Fridge • WM</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.6</span>
+                  <button class="price-btn">From ₹399</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/carpentry.jpg' %}" alt="Carpentry">
+              <div class="svc-body">
+                <h3>Carpentry</h3>
+                <p class="muted small">Furniture & woodwork</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.5</span>
+                  <button class="price-btn">From ₹299</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 5 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/painting.jpg' %}" alt="Painting">
+              <div class="svc-body">
+                <h3>Painting & Renovation</h3>
+                <p class="muted small">Interior & exterior</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.4</span>
+                  <button class="price-btn">From ₹999</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 6 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/automobile.jpg' %}" alt="Automobile">
+              <div class="svc-body">
+                <h3>Automobile Repair</h3>
+                <p class="muted small">Car & bike service</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.6</span>
+                  <button class="price-btn">From ₹299</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 7 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/plumbing.jpg' %}" alt="Plumbing">
+              <div class="svc-body">
+                <h3>Plumbing</h3>
+                <p class="muted small">Leak & pipe repair</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.6</span>
+                  <button class="price-btn">From ₹199</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 8 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/computer.jpg' %}" alt="IT & Computer">
+              <div class="svc-body">
+                <h3>IT & Computer</h3>
+                <p class="muted small">PC / Laptop repair</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.5</span>
+                  <button class="price-btn">From ₹299</button>
+                </div>
+              </div>
+            </article>
+            </a>
+
+            <!-- Card 9 -->
+            <a href="{% url 'users:login' %}">
+            <article class="service-card">
+              <img src="{% static 'images/home/food.jpg' %}" alt="Food & Event">
+              <div class="svc-body">
+                <h3>Food & Event Service</h3>
+                <p class="muted small">Catering & events</p>
+                <div class="svc-meta">
+                  <span class="rating">★ 4.7</span>
+                  <button class="price-btn">From ₹1499</button>
+                </div>
+              </div>
+            </article>
+            </a>
+          </div> <!-- track -->
+        </div> <!-- viewport -->
+ 
+        <button class="arrow right" id="nextBtn" aria-label="Next services">&gt;</button>
+      </div> <!-- slider-wrap -->
+    </section>
+
+    <!-- WHY BOOK WITH E-SERVICE -->
+    <section class="why container" id="why">
+      <h2 class="why-title">Why Book with E-Service?</h2>
+
+      <div class="why-center">
+        <h3 class="why-center-title">Verified by E-Service-Trusted by You</h3>
+      </div>
+
+      <div class="why-cards">
+        <div class="why-card">
+          <img src="{% static 'images/home/search.jpg' %}" alt="search simply" class="why-image">
+          <h4>Search simply</h4>
+          <p class="muted">Find services in seconds</p>
+        </div>
+
+        <div class="why-card">
+          <img src="{% static 'images/home/big.png' %}" alt="save big" class="why-images" >
+          <h4>Save big</h4>
+          <p class="muted">Promos & offers</p>
+        </div>
+
+        <div class="why-card">
+          <img src="{% static 'images/home/verify.jpg' %}" alt="verified pros" class="why-image"> 
+          <h4>Verified profesionals</h4>
+          <p class="muted">ID checked partners</p>
+        </div>
+
+        <div class="why-card">
+          <img src="{% static 'images/home/secure.jpg' %}" alt="secured payments">
+          <h4>Secure payments</h4>
+          <p class="muted">Multiple secure options</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (20-line paragraph) -->
+    <section class="about container" id="about">
+      <h2>About E-Service</h2>
+      <p class="about-text">
+        E-Service is a customer-first platform built to connect households and businesses with reliable, verified professionals across a wide range of service categories.
+        Our goal is to make daily and occasional tasks — cleaning, repairs, installations, event support, and more — quick and stress-free for every customer.
+        We partner with experienced local technicians and service providers who are background-checked and rated by previous customers, helping you make confident choices.
+        The platform is designed for simplicity: search, schedule, and confirm a service in minutes using an intuitive interface.
+        Pricing is transparent with clear "starting from" prices, so customers always know what to expect before they confirm a booking.
+        E-Service maintains service quality using ratings, feedback loops, and periodic audits of service partners.
+        Our team focuses on customer support and dispute resolution — enabling refunds, reschedules, and rapid problem solving when needed.
+        Whether you need a same-day fix or a scheduled appointment, our network gives you flexible time slots and real-time availability.
+        To support trust, we display partner profiles, ratings, and typical job durations so you can select the right professional.
+        For payments, multiple secure methods are supported including card, UPI, wallets and cash-on-service for convenience.
+        E-Service also offers seasonal promotions and bundled packages, helping customers save while receiving quality service.
+        We put safety and compliance first: partners follow hygiene, safety and local regulatory guidance in every job.
+        Our operational team continually works to onboard trained professionals and maintain the platform standards.
+        E-Service is available across multiple cities and expanding; we prioritize rapid response times in each covered area.
+        Customers can manage bookings, view history, and request rebookings from their dashboard.
+        We also provide simple APIs and admin tools (for a later backend) so the service ecosystem can be extended by partners.
+        The platform is privacy-conscious: personal data is used only to deliver services and improve user experience.
+        We believe in long-term relationships: our aim is to become the most trusted, go-to service platform for homes and small businesses.
+        For partners, E-Service offers transparent payouts, scheduling control, and support to grow their local business.
+        Overall, E-Service is built on convenience, transparency, and trust, with continuous product improvements driven by customer feedback.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-center">
+      <img src="{% static 'images/home/footer.jpg' %}" alt="logo" class="footer-image">
+      <div class="footer-logo">E-Service</div>
+      <div class="footer-contact muted">support@eservice.com • +91 912XXX XXXXX</div>
+      <div class="footer-copyright">© <span id="year"></span> E-Service. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

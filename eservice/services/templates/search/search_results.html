@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+</head>
+
+<body>
+
+<div class="search-container">
+
+    <h2 class="search-title">Search Results for “{{ query }}”</h2>
+
+    <!-- MAIN SERVICES -->
+    <h3 class="section-title">Main Services</h3>
+
+    <div class="card-grid">
+        {% for s in main_results %}
+        <a href="{% url 'services:service_detail' s.slug %}" class="card">
+            <img src="{{ s.image.url }}" alt="{{ s.name }}">
+
+            <div class="card-body">
+                <h4>{{ s.name }}</h4>
+                <p>{{ s.description|truncatechars:60 }}</p>
+                <span class="price">Starting ₹{{ s.starting_price }}</span>
+            </div>
+        </a>
+        {% empty %}
+        <p class="empty-msg">No matching main services found.</p>
+        {% endfor %}
+    </div>
+
+
+    <!-- SUBSERVICES -->
+    <h3 class="section-title">Subservices</h3>
+
+    <div class="card-grid">
+        {% for sub in sub_results %}
+        <div class="card">
+            <img src="{{ sub.image.url }}" alt="{{ sub.name }}">
+
+            <div class="card-body">
+                <h4>{{ sub.name }}</h4>
+                <p>{{ sub.description|truncatechars:60 }}</p>
+                <p class="price">₹{{ sub.price }}</p>
+                <p class="location">{{ sub.location }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty-msg">No matching subservices found.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
